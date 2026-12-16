@@ -1,1 +1,2 @@
 # calcul-moyenne
+Website deployment.
