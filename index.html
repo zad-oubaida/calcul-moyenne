@@ -7,24 +7,460 @@
 <meta name="description" content="حاسبة دقيقة للمعدل الفصلي والسنوي للسنة الثانية ثانوي شعبة تقني رياضي — هندسة مدنية.">
 <title>معدّلي | 2AS تقني رياضي</title>
 <style>
-:root{--green:#0b6049;--green2:#0f7658;--deep:#073e30;--gold:#c7a15a;--ink:#1b2922;--muted:#68786f;--line:#e1e9e4;--paper:#f3f7f4;--white:#fff;--warn:#95651f;--red:#a33e3e;--soft:#eaf4ee;--shadow:0 12px 34px rgba(15,57,38,.075)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.65}button,input{font:inherit}.page{width:min(1100px,calc(100% - 28px));margin:22px auto 48px}
-.hero{position:relative;overflow:hidden;padding:27px 30px;border-radius:23px;color:#fff;background:linear-gradient(125deg,var(--deep),#0d7052 70%,#16785c);box-shadow:var(--shadow)}.hero:before,.hero:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.13);border-radius:50%;pointer-events:none}.hero:before{width:280px;height:280px;left:-85px;top:-145px;box-shadow:0 0 0 28px rgba(255,255,255,.035),0 0 0 58px rgba(255,255,255,.025)}.hero:after{width:110px;height:110px;right:48%;bottom:-87px;box-shadow:0 0 0 17px rgba(255,255,255,.035)}.hero-content{position:relative;z-index:1}.kicker{font-size:12px;color:#d4e7dd;margin:0 0 5px}.hero h1{font-size:clamp(25px,4vw,35px);line-height:1.3;margin:0 0 7px}.hero p{font-size:14px;color:#e3efe8;margin:0}.hero-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}.hero-chip{font-size:11px;padding:5px 10px;border:1px solid rgba(255,255,255,.2);border-radius:30px;background:rgba(255,255,255,.1)}
-.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:17px 0 10px}.tabs{display:flex;gap:7px;flex-wrap:wrap}.tab,.action-btn{border:1px solid var(--line);background:#fff;color:#405249;border-radius:11px;padding:9px 15px;cursor:pointer;font-weight:700;font-size:13px;transition:.16s}.tab:hover,.action-btn:hover{border-color:#a7c4b3;transform:translateY(-1px)}.tab.active{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 5px 13px rgba(11,96,73,.16)}.action-group{display:flex;gap:7px;flex-wrap:wrap}.action-btn{font-size:11px;padding:8px 11px}.action-btn.primary{background:var(--soft);border-color:#d6e8dc;color:var(--deep)}.action-btn.danger{color:#934242;border-color:#eddede}
-.panel{display:none}.panel.active{display:block}.gridtop{display:grid;grid-template-columns:1.05fr .95fr;gap:12px}.box,.subject,.result-card,.annual-card{background:var(--white);border:1px solid var(--line);border-radius:17px;box-shadow:0 4px 16px rgba(20,55,40,.025)}.box{padding:16px 18px}.box h2{font-size:15px;margin:0 0 4px}.muted{font-size:12px;color:var(--muted);margin:0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:11px}.stat{padding:9px 10px;background:#f7faf8;border:1px solid #e8efea;border-radius:11px;min-width:0}.stat span{display:block;color:var(--muted);font-size:10px}.stat strong{display:block;font-size:18px;font-variant-numeric:tabular-nums;margin-top:1px}.exempt-row{display:flex;align-items:center;gap:8px;margin-top:11px;padding-top:10px;border-top:1px solid #edf1ee;font-size:12px;color:#44574c}.exempt-row input{width:16px;height:16px;accent-color:var(--green)}
-.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:21px 2px 10px}.section-head h2{font-size:18px;margin:0}.section-head p{font-size:11px;color:var(--muted);margin:0}.subject-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.subject{padding:15px;min-width:0}.subject-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:10px}.subject h3{font-size:14px;margin:0}.subject-kind{font-size:10px;color:var(--muted);margin-top:2px}.coef{flex:none;font-size:11px;font-weight:800;color:var(--deep);background:var(--soft);border-radius:8px;padding:3px 8px}.formula-line{font-size:10px;color:#66766d;background:#f7faf8;padding:6px 8px;border-radius:8px;margin:-1px 0 10px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.field{display:flex;flex-direction:column;gap:4px;min-width:0}.field label{font-size:10px;color:#5c6d63}.field input{width:100%;min-width:0;border:1px solid #dbe5df;border-radius:9px;padding:8px 9px;background:#fbfdfb;text-align:center;direction:ltr;font-weight:700;font-size:13px;color:var(--ink);outline:none;font-variant-numeric:tabular-nums}.field input:focus,.bonus-input:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(11,96,73,.09)}.field input.invalid,.bonus-input.invalid{border-color:var(--red);background:#fff8f8}.subject-result{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding-top:9px;border-top:1px dashed #e0e9e3}.subject-result span{font-size:10px;color:var(--muted)}.subject-result strong{font-size:14px;color:var(--deep);font-variant-numeric:tabular-nums}.subject-result small{font-size:10px;color:var(--muted);font-weight:400}
-.bonus-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.bonus-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:14px}.bonus-title{font-size:14px;font-weight:800;margin:0}.bonus-desc{font-size:10px;color:var(--muted);margin:2px 0 9px}.bonus-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:9px}.bonus-input{width:100%;border:1px solid #dbe5df;border-radius:9px;padding:9px;background:#fbfdfb;text-align:center;direction:ltr;font-weight:700;outline:none;font-variant-numeric:tabular-nums}.none-check{display:flex;gap:5px;align-items:center;font-size:10px;color:#596b60;white-space:nowrap}.none-check input{width:15px;height:15px;accent-color:var(--green)}
-.result-card{margin-top:15px;padding:17px 19px;box-shadow:var(--shadow)}.result-top{display:flex;align-items:center;justify-content:space-between;gap:15px}.result-label{font-weight:800;font-size:15px;margin:0}.result-sub{font-size:11px;color:var(--muted);margin:3px 0 0}.result-number{font-size:36px;line-height:1.2;font-weight:900;color:var(--deep);font-variant-numeric:tabular-nums;white-space:nowrap}.result-number small{font-size:13px;color:var(--muted);font-weight:500}.progress{height:7px;background:#edf2ee;border-radius:10px;overflow:hidden;margin:12px 0 8px}.progress i{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--green),var(--gold));border-radius:10px;transition:width .2s}.status{font-size:11px;color:var(--muted);margin:0}.status.warn{color:var(--warn)}.status.good{color:var(--deep)}.result-metrics{display:flex;gap:8px 17px;flex-wrap:wrap;margin-top:12px;padding-top:11px;border-top:1px solid #edf1ee;font-size:11px;color:#596a60}.result-metrics b{color:#283c31;font-variant-numeric:tabular-nums}.table-wrap{overflow-x:auto;margin-top:14px;border:1px solid var(--line);border-radius:13px;background:#fff}.table-title{font-size:13px;font-weight:800;padding:12px 13px 0}.breakdown-table{width:100%;border-collapse:collapse;min-width:490px;font-size:11px}.breakdown-table th,.breakdown-table td{padding:9px 11px;text-align:right;border-bottom:1px solid #edf1ee;white-space:nowrap}.breakdown-table th{background:#f7faf8;color:#596a60;font-weight:700}.breakdown-table tr:last-child td{border-bottom:0}.num{font-variant-numeric:tabular-nums;direction:ltr;text-align:left!important}.tfoot{font-weight:800;background:#f8fbf9}.tfoot td{color:var(--deep)}
-.formula-help{margin-top:16px;background:#edf5f0;border:1px solid #dceae1;border-radius:14px;padding:14px 16px}.formula-help h3{font-size:13px;color:var(--deep);margin:0 0 6px}.formula-help p{font-size:11px;color:#45594d;margin:5px 0}.formula-help strong{color:#243d30}.actions-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}.save-info{font-size:10px;color:var(--muted)}.reset{background:#fff;border:1px solid #eadfdf;color:#934242;padding:7px 11px;border-radius:9px;cursor:pointer;font-size:11px}
-.annual-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin:14px 0}.annual-card{text-align:center;padding:15px}.annual-card span{font-size:11px;color:var(--muted)}.annual-card strong{display:block;font-size:23px;color:var(--deep);font-variant-numeric:tabular-nums}.annual-final{text-align:center;padding:24px}.annual-final strong{font-size:40px}.annual-final p{font-size:11px;color:var(--muted);margin:6px 0 0}.details{margin-top:15px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 15px}.details summary{cursor:pointer;font-weight:800;font-size:13px;color:var(--deep)}.details p{font-size:11px;color:#55675d;margin:9px 0 0}.foot{text-align:center;font-size:10px;color:#829087;margin-top:18px}.foot a{color:var(--green);text-decoration:none}.foot a:hover{text-decoration:underline}
-@media(max-width:720px){.page{width:calc(100% - 18px);margin:10px auto 30px}.hero{padding:22px 19px;border-radius:19px}.gridtop{grid-template-columns:1fr}.subject-grid{grid-template-columns:1fr}.toolbar{align-items:stretch;flex-direction:column}.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.tab{padding:9px 3px;font-size:11px}.action-group{justify-content:flex-start}.section-head{display:block}.section-head p{margin-top:3px}.bonus-grid{grid-template-columns:1fr}.result-top{align-items:flex-start;flex-direction:column}.result-number{font-size:32px}.annual-grid{grid-template-columns:1fr}.actions-bottom{align-items:flex-start;flex-direction:column}.stats{gap:6px}.stat{padding:8px}.stat strong{font-size:16px}}
-@media print{body{background:#fff}.page{width:100%;margin:0}.hero{box-shadow:none;border-radius:0;print-color-adjust:exact}.toolbar,.actions-bottom,.details,.foot{display:none!important}.panel{display:none!important}.panel.active{display:block!important}.subject,.box,.result-card{box-shadow:none;break-inside:avoid}.subject-grid{grid-template-columns:1fr 1fr}.result-card{margin-top:10px}}
+:root{
+  --green:#0b6049;--green2:#0f7658;--deep:#073e30;--gold:#c7a15a;
+  --ink:#1b2922;--muted:#68786f;--line:#e1e9e4;--paper:#f3f7f4;
+  --white:#fff;--warn:#95651f;--red:#a33e3e;--soft:#eaf4ee;
+  --shadow:0 12px 34px rgba(15,57,38,.075);
+  --shadow-lg:0 20px 50px rgba(15,57,38,.14);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --ease-spring:cubic-bezier(.34,1.56,.64,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:Tahoma,Arial,sans-serif;line-height:1.65;
+  background-image:
+    radial-gradient(circle at 15% 10%,rgba(11,96,73,.05),transparent 40%),
+    radial-gradient(circle at 85% 90%,rgba(199,161,90,.06),transparent 40%);
+  background-attachment:fixed;
+}
+button,input{font:inherit}
+::selection{background:var(--green);color:#fff}
+
+.page{width:min(1100px,calc(100% - 28px));margin:22px auto 48px}
+
+/* ===== HERO ===== */
+.hero{
+  position:relative;overflow:hidden;padding:30px 32px;border-radius:26px;color:#fff;
+  background:linear-gradient(125deg,var(--deep),#0d7052 70%,#16785c);
+  box-shadow:var(--shadow-lg);
+  animation:heroIn .7s var(--ease) both;
+}
+@keyframes heroIn{from{opacity:0;transform:translateY(-18px) scale(.98)}to{opacity:1;transform:none}}
+.hero:before,.hero:after{
+  content:"";position:absolute;border:1px solid rgba(255,255,255,.13);
+  border-radius:50%;pointer-events:none;
+}
+.hero:before{
+  width:280px;height:280px;left:-85px;top:-145px;
+  box-shadow:0 0 0 28px rgba(255,255,255,.035),0 0 0 58px rgba(255,255,255,.025);
+  animation:float 9s ease-in-out infinite;
+}
+.hero:after{
+  width:110px;height:110px;right:48%;bottom:-87px;
+  box-shadow:0 0 0 17px rgba(255,255,255,.035);
+  animation:float 11s ease-in-out infinite reverse;
+}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.hero-content{position:relative;z-index:1}
+.kicker{font-size:12px;color:#d4e7dd;margin:0 0 5px;letter-spacing:.5px}
+.hero h1{
+  font-size:clamp(26px,4.2vw,38px);line-height:1.25;margin:0 0 7px;
+  background:linear-gradient(90deg,#fff,#d9f0e5 60%,#f0e2c4);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  font-weight:900;letter-spacing:-.5px;
+}
+.hero p{font-size:14px;color:#e3efe8;margin:0}
+.hero-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.hero-chip{
+  font-size:11px;padding:6px 12px;border:1px solid rgba(255,255,255,.22);
+  border-radius:30px;background:rgba(255,255,255,.1);
+  backdrop-filter:blur(6px);
+  transition:transform .25s var(--ease-spring),background .25s;
+  animation:chipIn .6s var(--ease) both;
+}
+.hero-chip:nth-child(1){animation-delay:.15s}
+.hero-chip:nth-child(2){animation-delay:.25s}
+.hero-chip:nth-child(3){animation-delay:.35s}
+@keyframes chipIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero-chip:hover{transform:translateY(-2px) scale(1.04);background:rgba(255,255,255,.18)}
+
+/* ===== TOOLBAR ===== */
+.toolbar{
+  display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  margin:18px 0 12px;
+  animation:heroIn .7s .1s var(--ease) both;
+}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;background:#fff;padding:5px;border-radius:15px;border:1px solid var(--line);box-shadow:0 4px 14px rgba(20,55,40,.04)}
+.tab,.action-btn{
+  border:1px solid transparent;background:transparent;color:#405249;
+  border-radius:11px;padding:9px 15px;cursor:pointer;font-weight:700;font-size:13px;
+  transition:all .22s var(--ease);position:relative;overflow:hidden;
+}
+.tab:hover{background:var(--soft);color:var(--deep)}
+.tab.active{
+  background:linear-gradient(135deg,var(--green),var(--green2));
+  color:#fff;box-shadow:0 6px 16px rgba(11,96,73,.28);
+  transform:translateY(-1px);
+}
+.tab.active:after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.25),transparent 70%);
+  animation:shine 2.5s infinite;
+}
+@keyframes shine{0%{transform:translateX(-100%)}60%,100%{transform:translateX(100%)}}
+.action-group{display:flex;gap:7px;flex-wrap:wrap}
+.action-btn{
+  border:1px solid var(--line);background:#fff;font-size:11px;padding:9px 12px;
+  box-shadow:0 3px 10px rgba(20,55,40,.04);
+}
+.action-btn:hover{border-color:#a7c4b3;transform:translateY(-2px);box-shadow:0 8px 18px rgba(20,55,40,.1)}
+.action-btn:active{transform:translateY(0) scale(.97)}
+.action-btn.primary{background:var(--soft);border-color:#d6e8dc;color:var(--deep)}
+.action-btn.danger{color:#934242;border-color:#eddede}
+
+/* ===== PANELS ===== */
+.panel{display:none}
+.panel.active{display:block;animation:panelIn .45s var(--ease) both}
+@keyframes panelIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* ===== BOXES ===== */
+.gridtop{display:grid;grid-template-columns:1.05fr .95fr;gap:12px}
+.box,.subject,.result-card,.annual-card{
+  background:var(--white);border:1px solid var(--line);border-radius:18px;
+  box-shadow:0 4px 16px rgba(20,55,40,.025);
+  transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .3s;
+}
+.box{padding:18px 20px;position:relative;overflow:hidden}
+.box:before{
+  content:"";position:absolute;top:0;right:0;width:4px;height:100%;
+  background:linear-gradient(180deg,var(--green),var(--gold));
+  opacity:.7;
+}
+.box h2{font-size:15px;margin:0 0 4px;color:var(--deep)}
+.muted{font-size:12px;color:var(--muted);margin:0}
+
+/* ===== STATS ===== */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.stat{
+  padding:10px;background:linear-gradient(160deg,#f7faf8,#eef5f0);
+  border:1px solid #e8efea;border-radius:12px;min-width:0;
+  transition:transform .25s var(--ease-spring),box-shadow .25s;
+}
+.stat:hover{transform:translateY(-3px);box-shadow:0 8px 16px rgba(20,55,40,.08)}
+.stat span{display:block;color:var(--muted);font-size:10px}
+.stat strong{
+  display:block;font-size:19px;font-variant-numeric:tabular-nums;margin-top:1px;
+  color:var(--deep);font-weight:900;
+}
+
+/* ===== EXEMPT ROW ===== */
+.exempt-row{
+  display:flex;align-items:center;gap:9px;margin-top:12px;padding-top:11px;
+  border-top:1px solid #edf1ee;font-size:12px;color:#44574c;cursor:pointer;
+  transition:color .2s;border-radius:8px;padding-inline:4px;
+}
+.exempt-row:hover{color:var(--deep)}
+.exempt-row input{width:17px;height:17px;accent-color:var(--green);cursor:pointer}
+
+/* ===== SECTION HEAD ===== */
+.section-head{
+  display:flex;align-items:end;justify-content:space-between;gap:12px;
+  margin:24px 2px 12px;
+}
+.section-head h2{
+  font-size:19px;margin:0;position:relative;padding-right:12px;color:var(--deep);
+}
+.section-head h2:before{
+  content:"";position:absolute;right:0;top:50%;transform:translateY(-50%);
+  width:4px;height:70%;border-radius:4px;
+  background:linear-gradient(180deg,var(--green),var(--gold));
+}
+.section-head p{font-size:11px;color:var(--muted);margin:0}
+
+/* ===== SUBJECTS ===== */
+.subject-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.subject{
+  padding:16px;min-width:0;position:relative;overflow:hidden;
+  animation:cardIn .5s var(--ease) both;
+}
+@keyframes cardIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+.subject:hover{
+  transform:translateY(-4px);box-shadow:0 16px 34px rgba(15,57,38,.11);
+  border-color:#cfe3d7;
+}
+.subject:before{
+  content:"";position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--green),var(--gold));
+  transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease);
+}
+.subject:hover:before{transform:scaleX(1)}
+.subject-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:10px}
+.subject h3{font-size:14px;margin:0;color:var(--deep)}
+.subject-kind{font-size:10px;color:var(--muted);margin-top:2px}
+.coef{
+  flex:none;font-size:11px;font-weight:800;color:var(--deep);
+  background:linear-gradient(135deg,var(--soft),#d8ece0);
+  border-radius:9px;padding:4px 9px;border:1px solid #d0e6da;
+}
+.formula-line{
+  font-size:10px;color:#66766d;background:#f7faf8;padding:6px 9px;
+  border-radius:9px;margin:-1px 0 11px;border:1px dashed #e0e9e3;
+}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field label{font-size:10px;color:#5c6d63;font-weight:600}
+.field input{
+  width:100%;min-width:0;border:1px solid #dbe5df;border-radius:10px;
+  padding:9px 10px;background:#fbfdfb;text-align:center;direction:ltr;
+  font-weight:700;font-size:13px;color:var(--ink);outline:none;
+  font-variant-numeric:tabular-nums;
+  transition:border-color .2s,box-shadow .2s,background .2s,transform .15s;
+}
+.field input:focus,.bonus-input:focus{
+  border-color:var(--green);box-shadow:0 0 0 4px rgba(11,96,73,.1);
+  background:#fff;transform:scale(1.02);
+}
+.field input.invalid,.bonus-input.invalid{
+  border-color:var(--red);background:#fff8f8;
+  animation:shake .35s;
+}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.subject-result{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin-top:11px;padding-top:10px;border-top:1px dashed #e0e9e3;
+}
+.subject-result span{font-size:10px;color:var(--muted)}
+.subject-result strong{
+  font-size:15px;color:var(--deep);font-variant-numeric:tabular-nums;
+  transition:color .2s,transform .25s var(--ease-spring);
+}
+.subject-result strong.pop{transform:scale(1.18);color:var(--green)}
+.subject-result small{font-size:10px;color:var(--muted);font-weight:400}
+
+/* ===== BONUS ===== */
+.bonus-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bonus-card{
+  background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px;
+  transition:transform .3s var(--ease),box-shadow .3s;
+}
+.bonus-card:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(15,57,38,.08)}
+.bonus-title{font-size:14px;font-weight:800;margin:0;color:var(--deep)}
+.bonus-desc{font-size:10px;color:var(--muted);margin:3px 0 10px}
+.bonus-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:9px}
+.bonus-input{
+  width:100%;border:1px solid #dbe5df;border-radius:10px;padding:10px;
+  background:#fbfdfb;text-align:center;direction:ltr;font-weight:700;
+  outline:none;font-variant-numeric:tabular-nums;
+  transition:border-color .2s,box-shadow .2s,background .2s;
+}
+.bonus-input:disabled{opacity:.45;cursor:not-allowed}
+.none-check{
+  display:flex;gap:6px;align-items:center;font-size:10px;color:#596b60;
+  white-space:nowrap;cursor:pointer;
+}
+.none-check input{width:16px;height:16px;accent-color:var(--green);cursor:pointer}
+
+/* ===== RESULT CARD ===== */
+.result-card{
+  margin-top:16px;padding:20px 22px;box-shadow:var(--shadow);
+  position:relative;overflow:hidden;
+  animation:heroIn .6s .15s var(--ease) both;
+}
+.result-card:before{
+  content:"";position:absolute;top:-60px;left:-60px;width:180px;height:180px;
+  background:radial-gradient(circle,rgba(199,161,90,.12),transparent 70%);
+  border-radius:50%;pointer-events:none;
+}
+.result-top{display:flex;align-items:center;justify-content:space-between;gap:15px;position:relative}
+.result-label{font-weight:800;font-size:16px;margin:0;color:var(--deep)}
+.result-sub{font-size:11px;color:var(--muted);margin:3px 0 0}
+.result-number{
+  font-size:40px;line-height:1.1;font-weight:900;color:var(--deep);
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+  transition:transform .35s var(--ease-spring),color .35s;
+}
+.result-number.pop{transform:scale(1.1);color:var(--green)}
+.result-number small{font-size:13px;color:var(--muted);font-weight:500}
+
+.progress{
+  height:9px;background:#edf2ee;border-radius:10px;overflow:hidden;margin:14px 0 9px;
+  position:relative;
+}
+.progress i{
+  display:block;width:0;height:100%;
+  background:linear-gradient(90deg,var(--green),var(--green2),var(--gold));
+  border-radius:10px;transition:width .5s var(--ease);
+  position:relative;
+}
+.progress i:after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);
+  animation:progressShine 2s infinite;
+}
+@keyframes progressShine{0%{transform:translateX(-100%)}60%,100%{transform:translateX(100%)}}
+
+.status{font-size:11px;color:var(--muted);margin:0;transition:color .3s}
+.status.warn{color:var(--warn)}
+.status.good{color:var(--deep)}
+
+.result-metrics{
+  display:flex;gap:8px 18px;flex-wrap:wrap;margin-top:13px;padding-top:12px;
+  border-top:1px solid #edf1ee;font-size:11px;color:#596a60;
+}
+.result-metrics span{transition:color .2s}
+.result-metrics b{color:#283c31;font-variant-numeric:tabular-nums}
+
+/* ===== TABLE ===== */
+.table-wrap{
+  overflow-x:auto;margin-top:15px;border:1px solid var(--line);
+  border-radius:14px;background:#fff;
+}
+.table-title{
+  font-size:13px;font-weight:800;padding:13px 14px 0;color:var(--deep);
+}
+.breakdown-table{
+  width:100%;border-collapse:collapse;min-width:490px;font-size:11px;
+}
+.breakdown-table th,.breakdown-table td{
+  padding:10px 12px;text-align:right;border-bottom:1px solid #edf1ee;
+  white-space:nowrap;
+}
+.breakdown-table th{background:#f7faf8;color:#596a60;font-weight:700}
+.breakdown-table tbody tr{transition:background .2s}
+.breakdown-table tbody tr:hover{background:#fafdfb}
+.breakdown-table tr:last-child td{border-bottom:0}
+.num{font-variant-numeric:tabular-nums;direction:ltr;text-align:left!important}
+.tfoot{font-weight:800;background:#f8fbf9}
+.tfoot td{color:var(--deep)}
+
+/* ===== FORMULA HELP ===== */
+.formula-help{
+  margin-top:16px;background:#edf5f0;border:1px solid #dceae1;
+  border-radius:15px;padding:15px 17px;
+}
+.formula-help h3{font-size:13px;color:var(--deep);margin:0 0 6px}
+.formula-help p{font-size:11px;color:#45594d;margin:5px 0}
+.formula-help strong{color:#243d30}
+
+/* ===== ACTIONS BOTTOM ===== */
+.actions-bottom{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  margin-top:13px;
+}
+.save-info{font-size:10px;color:var(--muted)}
+.reset{
+  background:#fff;border:1px solid #eadfdf;color:#934242;
+  padding:8px 13px;border-radius:10px;cursor:pointer;font-size:11px;
+  transition:all .22s var(--ease);
+}
+.reset:hover{background:#fdf5f5;border-color:#e3c9c9;transform:translateY(-1px)}
+.reset:active{transform:translateY(0) scale(.97)}
+
+/* ===== ANNUAL ===== */
+.annual-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:15px 0}
+.annual-card{text-align:center;padding:16px;transition:transform .3s var(--ease),box-shadow .3s}
+.annual-card:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(15,57,38,.1)}
+.annual-card span{font-size:11px;color:var(--muted)}
+.annual-card strong{
+  display:block;font-size:24px;color:var(--deep);
+  font-variant-numeric:tabular-nums;margin-top:3px;
+}
+.annual-final{text-align:center;padding:26px;position:relative;overflow:hidden}
+.annual-final:before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 0%,rgba(199,161,90,.1),transparent 60%);
+  pointer-events:none;
+}
+.annual-final strong{
+  font-size:44px;
+  background:linear-gradient(135deg,var(--deep),var(--green2),var(--gold));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.annual-final p{font-size:11px;color:var(--muted);margin:6px 0 0}
+
+/* ===== DETAILS ===== */
+.details{
+  margin-top:16px;background:#fff;border:1px solid var(--line);
+  border-radius:15px;padding:14px 16px;
+  transition:box-shadow .3s;
+}
+.details[open]{box-shadow:0 8px 22px rgba(15,57,38,.07)}
+.details summary{
+  cursor:pointer;font-weight:800;font-size:13px;color:var(--deep);
+  list-style:none;display:flex;align-items:center;justify-content:space-between;
+  transition:color .2s;
+}
+.details summary::-webkit-details-marker{display:none}
+.details summary:after{
+  content:"＋";font-size:16px;color:var(--green);
+  transition:transform .3s var(--ease-spring);
+}
+.details[open] summary:after{transform:rotate(45deg)}
+.details summary:hover{color:var(--green)}
+.details p{font-size:11px;color:#55675d;margin:9px 0 0;animation:panelIn .3s var(--ease) both}
+
+/* ===== FOOT ===== */
+.foot{
+  text-align:center;font-size:10px;color:#829087;margin-top:20px;
+  padding-top:14px;border-top:1px dashed #dbe5df;
+}
+.foot a{color:var(--green);text-decoration:none;font-weight:700;transition:color .2s}
+.foot a:hover{text-decoration:underline;color:var(--green2)}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:720px){
+  .page{width:calc(100% - 18px);margin:10px auto 30px}
+  .hero{padding:24px 20px;border-radius:20px}
+  .gridtop{grid-template-columns:1fr}
+  .subject-grid{grid-template-columns:1fr}
+  .toolbar{align-items:stretch;flex-direction:column}
+  .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+  .tab{padding:9px 3px;font-size:11px}
+  .action-group{justify-content:flex-start}
+  .section-head{display:block}
+  .section-head p{margin-top:4px}
+  .bonus-grid{grid-template-columns:1fr}
+  .result-top{align-items:flex-start;flex-direction:column}
+  .result-number{font-size:34px}
+  .annual-grid{grid-template-columns:1fr}
+  .actions-bottom{align-items:flex-start;flex-direction:column}
+  .stats{gap:6px}
+  .stat{padding:9px}
+  .stat strong{font-size:17px}
+}
+
+/* ===== PRINT ===== */
+@media print{
+  body{background:#fff}
+  .page{width:100%;margin:0}
+  .hero{box-shadow:none;border-radius:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .toolbar,.actions-bottom,.details,.foot{display:none!important}
+  .panel{display:none!important}
+  .panel.active{display:block!important}
+  .subject,.box,.result-card{box-shadow:none;break-inside:avoid;animation:none}
+  .subject-grid{grid-template-columns:1fr 1fr}
+  .result-card{margin-top:10px}
+  .subject:before,.hero:before,.hero:after{display:none}
+}
+
+/* ===== REDUCED MOTION ===== */
+@media (prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important}
+}
 </style>
 </head>
 <body>
 <main class="page">
 <header class="hero"><div class="hero-content"><p class="kicker">حاسبة المعدل للثانوي الجزائري</p><h1>معدّلي</h1><p>السنة الثانية ثانوي · شعبة تقني رياضي · هندسة مدنية</p><div class="hero-meta"><span class="hero-chip">9 مواد أساسية</span><span class="hero-chip">28 معاملًا</span><span class="hero-chip">حساب فصلي وسنوي</span></div></div></header>
-<div class="toolbar"><nav class="tabs" aria-label="الفصل الدراسي"><button class="tab active" data-tab="1">الفصل الأول</button><button class="tab" data-tab="2">الفصل الثاني</button><button class="tab" data-tab="3">الفصل الثالث</button><button class="tab" data-tab="annual">السنوي</button></nav><div class="action-group"><button class="action-btn primary" id="exportBtn">تصدير نسخة احتياطية</button><button class="action-btn" id="importBtn">استيراد نسخة</button><button class="action-btn" id="printBtn">طباعة الكشف</button><input id="importFile" type="file" accept="application/json,.json" hidden></div></div>
+
+<div class="toolbar">
+  <nav class="tabs" aria-label="الفصل الدراسي">
+    <button class="tab active" data-tab="1">الفصل الأول</button>
+    <button class="tab" data-tab="2">الفصل الثاني</button>
+    <button class="tab" data-tab="3">الفصل الثالث</button>
+    <button class="tab" data-tab="annual">السنوي</button>
+  </nav>
+  <div class="action-group">
+    <button class="action-btn primary" id="exportBtn">تصدير نسخة احتياطية</button>
+    <button class="action-btn" id="importBtn">استيراد نسخة</button>
+    <button class="action-btn" id="printBtn">طباعة الكشف</button>
+    <input id="importFile" type="file" accept="application/json,.json" hidden>
+  </div>
+</div>
+
 <section id="termPanel" class="panel active">
 <div class="gridtop">
 <div class="box"><h2>ملخص الفصل</h2><p class="muted">المعاملات مطابقة للمواد التسع التي حددتها؛ المجموع الأساسي 28.</p><div class="stats"><div class="stat"><span>مواد مكتملة</span><strong id="doneCount">0 / 9</strong></div><div class="stat"><span>المعامل المحتسب</span><strong id="coefCount">0 / 28</strong></div><div class="stat"><span>الفصل الحالي</span><strong id="currentTerm">الأول</strong></div></div><label class="exempt-row"><input type="checkbox" id="peExempt"> أنا معفى من التربية البدنية (يُحذف معاملها 1)</label><label class="exempt-row"><input type="checkbox" id="arabicNoOral"> العربية في كشفنا بلا علامة تعبير شفوي منفصلة (تُحسب على 4)</label></div>
@@ -42,9 +478,12 @@
 <div class="actions-bottom"><span class="save-info" id="saveInfo">تُحفظ بياناتك تلقائيًا على هذا الجهاز فقط.</span><button class="reset" id="resetTerm">مسح علامات هذا الفصل</button></div>
 <details class="details"><summary>طريقة الحساب المعتمدة في هذه الحاسبة</summary><p><strong>الرياضيات، الإسلامية، التاريخ والجغرافيا، والرياضة:</strong> (التقويم المستمر + معدل الفروض + 2 × الاختبار) ÷ 4.</p><p><strong>التكنولوجيا والفيزياء:</strong> (التقويم المستمر + معدل الفروض + الأعمال التطبيقية TP + 2 × الاختبار) ÷ 5.</p><p><strong>العربية والفرنسية والإنجليزية:</strong> (التقويم المستمر + معدل الفروض + التعبير الشفوي + 2 × الاختبار) ÷ 5. عند تفعيل خيار العربية بلا شفوي منفصل، تتحول العربية وحدها إلى معادلة المواد العادية على 4.</p><p><strong>معدل الفروض:</strong> الفرض الأول وحده، أو متوسط الفرضين إذا أُدخل فرض ثانٍ.</p><p><strong>المعدل الفصلي:</strong> [مجموع (معدل كل مادة × معاملها) + الجزء الذي يتجاوز 10 في المشروع + الجزء الذي يتجاوز 10 في المطالعة] ÷ مجموع المعاملات.</p><p><strong>المعدل السنوي:</strong> (معدل الفصل الأول + معدل الفصل الثاني + معدل الفصل الثالث) ÷ 3.</p><p>تحتفظ الحاسبة بالدقة أثناء الجمع ولا تقرّب معدلات المواد قبل حساب النتيجة النهائية. تُعرض النتائج إلى منزلتين عشريتين فقط.</p><p>هذه أداة مساعدة غير تابعة لوزارة التربية. عند اختلاف صيغة التقييم في كشف مؤسستك، اتبع كشف النقاط وتعليمات الأستاذ.</p></details>
 </section>
+
 <section id="annualPanel" class="panel"><div class="box"><h2>ملخص الفصول</h2><p class="muted">يظهر المعدل السنوي عندما تكتمل حسابات الفصول الثلاثة، بما فيها المشروع والمطالعة أو تأكيد عدم وجودهما.</p></div><div class="annual-grid"><div class="annual-card"><span>الفصل الأول</span><strong id="annualT1">--</strong></div><div class="annual-card"><span>الفصل الثاني</span><strong id="annualT2">--</strong></div><div class="annual-card"><span>الفصل الثالث</span><strong id="annualT3">--</strong></div></div><div class="annual-card annual-final"><span>المعدل السنوي</span><strong id="annualAverage">-- / 20</strong><p id="annualStatus">أكمل الفصول الثلاثة أولًا.</p></div><details class="details"><summary>كيف يُحسب المعدل السنوي؟</summary><p>يُجمع المعدل النهائي للفصل الأول والثاني والثالث، ثم يُقسم المجموع على 3. لا يُقرّب أي فصل قبل إجراء المتوسط السنوي.</p></details></section>
+
 <footer class="foot">صُممت هذه الحاسبة لتلاميذ 2AS تقني رياضي وفق المواد والمعاملات المحددة أعلاه. <a href="https://ostadna.com/calculateur-moyenne-2as-tech/" target="_blank" rel="noopener noreferrer">مرجع تعليمي للمقارنة مع صيغ المواد</a>.</footer>
 </main>
+
 <script>
 "use strict";
 
@@ -72,7 +511,7 @@ function divInt(a,k){return rational(a.n,a.d*BigInt(k));}
 function normalizeDigits(value){const ar="٠١٢٣٤٥٦٧٨٩",fa="۰۱۲۳۴۵۶۷۸۹";return String(value).replace(/[٠-٩]/g,c=>String(ar.indexOf(c))).replace(/[۰-۹]/g,c=>String(fa.indexOf(c))).replace(/[٫،]/g,".").replace(/,/g,".").trim();}
 function parseMark(raw){const s=normalizeDigits(raw);if(s==="")return {empty:true,valid:false};if(!/^(?:\d{1,2}(?:\.\d{1,2})?|\.\d{1,2})$/.test(s))return {empty:false,valid:false};const p=s.split("."),whole=p[0]===""?0:Number(p[0]),fraction=Number((p[1]||"").padEnd(2,"0"));const cents=whole*100+fraction;if(cents>2000)return {empty:false,valid:false};return {empty:false,valid:true,cents:BigInt(cents)};}
 function formatCents(value){const rounded=(value.n*2n+value.d)/(2n*value.d);return String(rounded/100n)+"."+String(rounded%100n).padStart(2,"0");}
-function emptyTerm(){return {marks:{}, bonus:{project:{value:"",none:false},reading:{value:"",none:false}},peExempt:false,arabicNoOral:false};}
+function emptyTerm(){return {marks:{}, bonus:{project:{value:"",none:false},reading:{value:"",none:false}}, peExempt:false, arabicNoOral:false};}
 function emptyState(){return {terms:{"1":emptyTerm(),"2":emptyTerm(),"3":emptyTerm()}};}
 function migrateLegacy(old){const fresh=emptyState();["1","2","3"].forEach(k=>{const previous=old&&old.terms&&old.terms[k];if(!previous)return;Object.keys(previous.marks||{}).forEach(id=>{if(id==="pe")return;const oldMarks=previous.marks[id]||{};fresh.terms[k].marks[id]={continuous:oldMarks.continuous??oldMarks.cont??"",test1:oldMarks.test1||"",test2:oldMarks.test2||"",extra:oldMarks.extra??oldMarks.practical??"",exam:oldMarks.exam||""};});["project","reading"].forEach(name=>{const value=previous.bonus&&previous.bonus[name];if(value!==undefined&&value!=="")fresh.terms[k].bonus[name]={value:String(value),none:false};});});return fresh;}
 function loadState(){try{const raw=localStorage.getItem(STORAGE_KEY);if(raw){const saved=JSON.parse(raw),base=emptyState();["1","2","3"].forEach(k=>{const t=saved.terms&&saved.terms[k];if(t){base.terms[k].marks=t.marks||{};base.terms[k].bonus=Object.assign(base.terms[k].bonus,t.bonus||{});base.terms[k].peExempt=!!t.peExempt;base.terms[k].arabicNoOral=!!t.arabicNoOral;}});return base;}const oldRaw=localStorage.getItem(OLD_STORAGE_KEY);if(oldRaw){const migrated=migrateLegacy(JSON.parse(oldRaw));localStorage.setItem(STORAGE_KEY,JSON.stringify(migrated));return migrated;}}catch(error){console.warn("تعذر استرجاع البيانات المحفوظة",error);}return emptyState();}
@@ -89,7 +528,6 @@ function calcSubject(subject,marks){
   if(!continuous.valid||!test1.valid||!exam.valid||(subject.extraLabel&&!extra.valid))return {status:"pending"};
   let n,d;
   if(test2.valid){
-    // متوسط فرضين: نضرب باقي الحدود في 2 لتوحيد المقام قبل القسمة.
     n=2n*continuous.cents+test1.cents+test2.cents+(subject.extraLabel?2n*extra.cents:0n)+4n*exam.cents;
     d=2n*BigInt(subject.divisor);
   }else{
@@ -115,32 +553,62 @@ function calculateTerm(term){
 function annualAverage(results){if(!results.every(r=>r.full&&r.average))return null;let total=rational(0n);results.forEach(r=>{total=addRat(total,r.average);});return divInt(total,3);}
 function validateMarkInputs(root){root.querySelectorAll("input[data-mark],input[data-bonus]").forEach(input=>{const parsed=parseMark(input.value);input.classList.toggle("invalid",!parsed.empty&&!parsed.valid);});}
 
-// واجهة العرض والتفاعل.
+// ===== واجهة العرض والتفاعل =====
 function fieldMarkup(subject,key,label,optional=false){return '<div class="field"><label for="m-'+subject.id+'-'+key+'">'+label+(optional?' · اختياري':'')+'</label><input id="m-'+subject.id+'-'+key+'" data-mark="1" data-subject="'+subject.id+'" data-key="'+key+'" type="text" inputmode="decimal" autocomplete="off" placeholder="من 20"></div>';}
+
 function renderSubjects(){
   const term=state.terms[currentTerm],root=document.getElementById("subjectGrid");
-  root.innerHTML=activeSubjects(term).map(subject=>{
+  root.innerHTML=activeSubjects(term).map((subject,i)=>{
     let fields=fieldMarkup(subject,"continuous","التقويم المستمر")+fieldMarkup(subject,"test1","الفرض الأول")+fieldMarkup(subject,"test2","الفرض الثاني",true);
     if(subject.extraLabel)fields+=fieldMarkup(subject,"extra",subject.extraLabel);
     fields+=fieldMarkup(subject,"exam","الاختبار (يُحسب ×2)");
     const kind=subject.kind==="tp"?"مادة ذات أعمال تطبيقية":subject.kind==="oral"?"مادة لغوية": "مادة عادية";
-    return '<article class="subject" data-card="'+subject.id+'"><div class="subject-head"><div><h3>'+subject.name+'</h3><div class="subject-kind">'+kind+'</div></div><span class="coef">المعامل '+subject.coefficient+'</span></div><div class="formula-line">'+subject.formula+'</div><div class="fields">'+fields+'</div><div class="subject-result"><span>معدل المادة · '+subject.divisor+' أجزاء</span><strong data-subject-average="'+subject.id+'">— <small>/ 20</small></strong></div></article>';
+    return '<article class="subject" data-card="'+subject.id+'" style="animation-delay:'+(i*0.04)+'s"><div class="subject-head"><div><h3>'+subject.name+'</h3><div class="subject-kind">'+kind+'</div></div><span class="coef">المعامل '+subject.coefficient+'</span></div><div class="formula-line">'+subject.formula+'</div><div class="fields">'+fields+'</div><div class="subject-result"><span>معدل المادة · '+subject.divisor+' أجزاء</span><strong data-subject-average="'+subject.id+'">— <small>/ 20</small></strong></div></article>';
   }).join("");
-  root.querySelectorAll("input[data-mark]").forEach(input=>{const subjectId=input.dataset.subject,key=input.dataset.key;input.value=term.marks[subjectId]?.[key]||"";input.addEventListener("input",()=>{if(!term.marks[subjectId])term.marks[subjectId]={};term.marks[subjectId][key]=input.value;const parsed=parseMark(input.value);input.classList.toggle("invalid",!parsed.empty&&!parsed.valid);saveState();updateView();});});
+  root.querySelectorAll("input[data-mark]").forEach(input=>{
+    const subjectId=input.dataset.subject,key=input.dataset.key;
+    input.value=term.marks[subjectId]?.[key]||"";
+    input.addEventListener("input",()=>{
+      if(!term.marks[subjectId])term.marks[subjectId]={};
+      term.marks[subjectId][key]=input.value;
+      const parsed=parseMark(input.value);
+      input.classList.toggle("invalid",!parsed.empty&&!parsed.valid);
+      saveState();updateView();
+    });
+  });
   document.getElementById("peExempt").checked=!!term.peExempt;
   document.getElementById("peExempt").onchange=event=>{term.peExempt=event.target.checked;saveState();renderSubjects();};
   document.getElementById("arabicNoOral").checked=!!term.arabicNoOral;
   document.getElementById("arabicNoOral").onchange=event=>{term.arabicNoOral=event.target.checked;saveState();renderSubjects();};
-  ["project","reading"].forEach(name=>{const entry=term.bonus[name],input=document.querySelector('[data-bonus="'+name+'"]'),none=document.querySelector('[data-none="'+name+'"]');input.value=entry.value||"";none.checked=!!entry.none;input.disabled=none.checked;input.oninput=()=>{entry.value=input.value;const parsed=parseMark(input.value);input.classList.toggle("invalid",!parsed.empty&&!parsed.valid);saveState();updateView();};none.onchange=()=>{entry.none=none.checked;input.disabled=none.checked;if(none.checked)input.classList.remove("invalid");saveState();updateView();};});
+  ["project","reading"].forEach(name=>{
+    const entry=term.bonus[name],input=document.querySelector('[data-bonus="'+name+'"]'),none=document.querySelector('[data-none="'+name+'"]');
+    input.value=entry.value||"";none.checked=!!entry.none;input.disabled=none.checked;
+    input.oninput=()=>{entry.value=input.value;const parsed=parseMark(input.value);input.classList.toggle("invalid",!parsed.empty&&!parsed.valid);saveState();updateView();};
+    none.onchange=()=>{entry.none=none.checked;input.disabled=none.checked;if(none.checked)input.classList.remove("invalid");saveState();updateView();};
+  });
   updateView();
 }
+
+/* تحديث العرض مع حركة الأرقام */
+let lastAverage=null;
 function updateView(){
   const term=state.terms[currentTerm],result=calculateTerm(term),subjects=activeSubjects(term);const coeff=result.coefficientTotal;
   document.getElementById("doneCount").textContent=result.completeCount+" / "+result.totalSubjects;
   document.getElementById("coefCount").textContent=result.completedCoefficient+" / "+coeff;
   document.getElementById("currentTerm").textContent=TERM_NAMES[currentTerm];
   document.getElementById("denomShown").textContent=coeff;
-  document.getElementById("average").textContent=result.average?formatCents(result.average):"—";
+
+  const avgEl=document.getElementById("average");
+  const newAvg=result.average?formatCents(result.average):"—";
+  if(newAvg!==avgEl.textContent){
+    avgEl.textContent=newAvg;
+    const numEl=avgEl.parentElement;
+    numEl.classList.remove("pop");
+    // إعادة تشغيل الحركة
+    void numEl.offsetWidth;
+    if(result.average)numEl.classList.add("pop");
+  }
+
   document.getElementById("progressBar").style.width=(result.totalSubjects?result.completeCount/result.totalSubjects*100:0)+"%";
   const status=document.getElementById("statusText");
   document.getElementById("resultTitle").textContent=result.full?"معدلك الفصلي النهائي":"معدل مؤقت للمواد المكتملة";
@@ -152,18 +620,53 @@ function updateView(){
   document.getElementById("projectAdded").textContent=result.full?formatCents(rational(result.projectAdded)):"—";
   document.getElementById("readingAdded").textContent=result.full?formatCents(rational(result.readingAdded)):"—";
   document.getElementById("breakdownBody").innerHTML=result.rows.map(row=>'<tr><td>'+row.subject.name+'</td><td class="num">'+(row.average?formatCents(row.average):row.status==="invalid"?"تحقق من العلامة":"—")+'</td><td class="num">'+row.subject.coefficient+'</td><td class="num">'+(row.weighted?formatCents(row.weighted):"—")+'</td></tr>').join("");
-  let foot='';if(result.full){foot='<tr class="tfoot"><td>مجموع المواد</td><td>—</td><td class="num">'+coeff+'</td><td class="num">'+formatCents(result.weighted)+'</td></tr><tr class="tfoot"><td>إضافات المشروع والمطالعة</td><td colspan="2">'+formatCents(rational(result.projectAdded+result.readingAdded))+'</td><td class="num">'+formatCents(result.weightedWithBonuses)+'</td></tr><tr class="tfoot"><td>المعدل النهائي</td><td colspan="2">مجموع النقاط ÷ '+coeff+'</td><td class="num">'+formatCents(result.average)+'</td></tr>';}else if(result.completedCoefficient){foot='<tr class="tfoot"><td>مجموع المواد المكتملة</td><td>مؤقت</td><td class="num">'+result.completedCoefficient+'</td><td class="num">'+formatCents(result.weighted)+'</td></tr>';}
+  let foot='';
+  if(result.full){
+    foot='<tr class="tfoot"><td>مجموع المواد</td><td>—</td><td class="num">'+coeff+'</td><td class="num">'+formatCents(result.weighted)+'</td></tr>'
+      +'<tr class="tfoot"><td>إضافات المشروع والمطالعة</td><td colspan="2">'+formatCents(rational(result.projectAdded+result.readingAdded))+'</td><td class="num">'+formatCents(result.weightedWithBonuses)+'</td></tr>'
+      +'<tr class="tfoot"><td>المعدل النهائي</td><td colspan="2">مجموع النقاط ÷ '+coeff+'</td><td class="num">'+formatCents(result.average)+'</td></tr>';
+  }else if(result.completedCoefficient){
+    foot='<tr class="tfoot"><td>مجموع المواد المكتملة</td><td>مؤقت</td><td class="num">'+result.completedCoefficient+'</td><td class="num">'+formatCents(result.weighted)+'</td></tr>';
+  }
   document.getElementById("breakdownFoot").innerHTML=foot;
+
+  // تحديث معدلات المواد بشكل منفصل مع حركة
+  result.rows.forEach(row=>{
+    const el=document.querySelector('[data-subject-average="'+row.subject.id+'"]');
+    if(!el)return;
+    const newVal=row.average?formatCents(row.average):"—";
+    const oldVal=el.textContent.replace(/\s*\/\s*20/,"").trim();
+    if(newVal!==oldVal){
+      el.innerHTML=newVal+(row.average?' <small>/ 20</small>':'');
+      if(row.average){el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop");setTimeout(()=>el.classList.remove("pop"),350);}
+    }
+  });
+
   updateAnnual();
 }
-function updateAnnual(){const results=["1","2","3"].map(k=>calculateTerm(state.terms[k]));results.forEach((r,i)=>document.getElementById("annualT"+(i+1)).textContent=r.full?formatCents(r.average):"—");const average=annualAverage(results);document.getElementById("annualAverage").textContent=average?formatCents(average)+" / 20":"— / 20";document.getElementById("annualStatus").textContent=average?"اكتملت الفصول الثلاثة؛ المتوسط محسوب دون تقريب وسيط.":"أكمل إدخال علامات الفصول الثلاثة، بما فيها تأكيد المشروع والمطالعة.";}
-function switchTab(tab){currentTerm=tab;document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));document.getElementById("termPanel").classList.toggle("active",tab!=="annual");document.getElementById("annualPanel").classList.toggle("active",tab==="annual");if(tab==="annual")updateAnnual();else renderSubjects();}
+
+function updateAnnual(){
+  const results=["1","2","3"].map(k=>calculateTerm(state.terms[k]));
+  results.forEach((r,i)=>document.getElementById("annualT"+(i+1)).textContent=r.full?formatCents(r.average):"—");
+  const average=annualAverage(results);
+  document.getElementById("annualAverage").textContent=average?formatCents(average)+" / 20":"— / 20";
+  document.getElementById("annualStatus").textContent=average?"اكتملت الفصول الثلاثة؛ المتوسط محسوب دون تقريب وسيط.":"أكمل إدخال علامات الفصول الثلاثة، بما فيها تأكيد المشروع والمطالعة.";
+}
+
+function switchTab(tab){
+  currentTerm=tab;
+  document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
+  document.getElementById("termPanel").classList.toggle("active",tab!=="annual");
+  document.getElementById("annualPanel").classList.toggle("active",tab==="annual");
+  if(tab==="annual")updateAnnual();else renderSubjects();
+}
 document.querySelectorAll(".tab").forEach(button=>button.addEventListener("click",()=>switchTab(button.dataset.tab)));
 document.getElementById("resetTerm").addEventListener("click",()=>{if(confirm("هل تريد مسح علامات الفصل "+TERM_NAMES[currentTerm]+" فقط؟")){state.terms[currentTerm]=emptyTerm();saveState();renderSubjects();}});
 document.getElementById("printBtn").addEventListener("click",()=>window.print());
 document.getElementById("exportBtn").addEventListener("click",()=>{const blob=new Blob([JSON.stringify({version:2,exportedAt:new Date().toISOString(),state},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="ma3dali-2as-backup.json";a.click();URL.revokeObjectURL(url);});
 document.getElementById("importBtn").addEventListener("click",()=>document.getElementById("importFile").click());
 document.getElementById("importFile").addEventListener("change",event=>{const file=event.target.files?.[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const parsed=JSON.parse(String(reader.result));const imported=parsed.state||parsed;if(!imported.terms)throw new Error("Invalid backup");const fresh=emptyState();["1","2","3"].forEach(k=>{const t=imported.terms[k];if(t){fresh.terms[k].marks=t.marks||{};fresh.terms[k].bonus=Object.assign(fresh.terms[k].bonus,t.bonus||{});fresh.terms[k].peExempt=!!t.peExempt;fresh.terms[k].arabicNoOral=!!t.arabicNoOral;}});state=fresh;saveState();switchTab("1");alert("تم استيراد النسخة الاحتياطية بنجاح.");}catch(error){alert("تعذّر استيراد الملف. تأكد أنه نسخة احتياطية صادرة من الحاسبة.");}event.target.value="";};reader.readAsText(file);});
+
 renderSubjects();updateAnnual();
 </script>
 </body>
